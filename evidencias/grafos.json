@@ -1,0 +1,237 @@
+{
+  "abrirConexao": {
+    "N": 7,
+    "E": 7,
+    "P": 1,
+    "V": 2,
+    "rank": 2,
+    "edges": [
+      [
+        1,
+        2,
+        ""
+      ],
+      [
+        2,
+        3,
+        ""
+      ],
+      [
+        3,
+        4,
+        ""
+      ],
+      [
+        4,
+        6,
+        "sucesso"
+      ],
+      [
+        4,
+        5,
+        "SQLException"
+      ],
+      [
+        5,
+        6,
+        ""
+      ],
+      [
+        6,
+        7,
+        ""
+      ]
+    ],
+    "paths": [
+      [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "nodes": {
+      "1": "Entrada",
+      "2": "conexao = null (L12)",
+      "3": "url didática (L14) / try",
+      "4": "getConnection(url) (L15)",
+      "5": "catch Exception (L16–18)",
+      "6": "return conexao (L19)",
+      "7": "Saída"
+    }
+  },
+  "autenticar": {
+    "N": 11,
+    "E": 15,
+    "P": 1,
+    "V": 6,
+    "rank": 6,
+    "edges": [
+      [
+        1,
+        2,
+        ""
+      ],
+      [
+        2,
+        3,
+        ""
+      ],
+      [
+        3,
+        4,
+        ""
+      ],
+      [
+        4,
+        5,
+        "sucesso"
+      ],
+      [
+        4,
+        9,
+        "SQLException / NPE"
+      ],
+      [
+        5,
+        6,
+        "sucesso"
+      ],
+      [
+        5,
+        9,
+        "SQLException"
+      ],
+      [
+        6,
+        7,
+        "true"
+      ],
+      [
+        6,
+        10,
+        "false"
+      ],
+      [
+        6,
+        9,
+        "SQLException"
+      ],
+      [
+        7,
+        8,
+        "sucesso"
+      ],
+      [
+        7,
+        9,
+        "SQLException"
+      ],
+      [
+        8,
+        10,
+        ""
+      ],
+      [
+        9,
+        10,
+        ""
+      ],
+      [
+        10,
+        11,
+        ""
+      ]
+    ],
+    "paths": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ]
+    ],
+    "nodes": {
+      "1": "Entrada",
+      "2": "abrirConexao() (L23)",
+      "3": "Construir SQL (L24–25)",
+      "4": "createStatement() (L27) / try",
+      "5": "executeQuery(sql) (L28)",
+      "6": "resultado.next()? (L29)",
+      "7": "ultimoUsuario = getString (L30)",
+      "8": "autenticado = true (L31)",
+      "9": "catch Exception (L33–35)",
+      "10": "return autenticado (L36)",
+      "11": "Saída"
+    }
+  }
+}

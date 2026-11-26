@@ -1,0 +1,2 @@
+abrirConexao: N=7, E=7, P=1, V(G)=2, caminhos=2; DOT consistente; PASSOU
+autenticar: N=11, E=15, P=1, V(G)=6, caminhos=6; DOT consistente; PASSOU

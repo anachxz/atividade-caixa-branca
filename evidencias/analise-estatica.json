@@ -1,0 +1,106 @@
+[
+  [
+    "Documentação",
+    "Parcial",
+    "Classe e métodos, L6–41",
+    "Baixa: dificulta manutenção, sem impacto direto isolado.",
+    "Há comentário da finalidade didática, mas faltam contratos de parâmetros, retorno, exceções e ciclo de vida.",
+    "Adicionar Javadoc com contratos e responsabilidade de fechamento."
+  ],
+  [
+    "Nomenclatura e organização",
+    "Adequado com ressalva",
+    "Classe, atributos e métodos, L7–41",
+    "Baixa: risco de entendimento incompleto.",
+    "Nomes são descritivos; o método mistura conexão, SQL e estado de autenticação. Não foi fornecida arquitetura formal.",
+    "Preservar nomes claros e injetar fornecedor de conexões; não alegar violação de arquitetura não informada."
+  ],
+  [
+    "Laços e condição de parada",
+    "Não se aplica",
+    "autenticar, L29",
+    "Baixa: sem defeito de laço neste código.",
+    "resultado.next() está dentro de if, não while; não existem laços, switch ou break. Só o primeiro registro é usado.",
+    "Impor unicidade do usuário; detectar duplicidade defensivamente."
+  ],
+  [
+    "Conexão nula",
+    "Problema identificado",
+    "abrirConexao L12–19; autenticar L23,27,33",
+    "Alta: indisponibilidade confundida com credencial incorreta.",
+    "Falha de conexão devolve null. createStatement lança NullPointerException capturada e ignorada; não é exceção não capturada.",
+    "Propagar SQLException e rejeitar fornecedor nulo antes de usar conexão."
+  ],
+  [
+    "Inicialização e estado persistente",
+    "Problema identificado",
+    "Atributos L8–9; autenticar L29–36",
+    "Crítica: nova tentativa inválida pode ser aceita.",
+    "Atributos são inicializados, mas nunca reiniciados. Após sucesso, consulta vazia/erro conserva true e nome anterior.",
+    "Usar retorno local, limpar nome no início e publicar nome apenas ao concluir com sucesso."
+  ],
+  [
+    "Tratamento de exceções",
+    "Problema identificado",
+    "abrirConexao L16–18; autenticar L33–35",
+    "Alta: falhas operacionais tornam-se invisíveis.",
+    "catch(Exception) vazio descarta causa e mistura bugs, falhas JDBC e recusa de login.",
+    "Propagar exceções específicas; registrar diagnóstico sanitizado na camada chamadora."
+  ],
+  [
+    "Injeção SQL",
+    "Problema identificado",
+    "autenticar L24–25,28",
+    "Crítica: entrada pode alterar a consulta e contornar autenticação.",
+    "usuario e senha concatenados diretamente na SQL com Statement.",
+    "Usar PreparedStatement, placeholders e vinculação de parâmetros."
+  ],
+  [
+    "Credencial fixa e privilégio",
+    "Problema identificado",
+    "abrirConexao L14",
+    "Alta: conta administrativa e segredo acoplado ao código.",
+    "URL contém root e senha didática 123. Não há evidência de que sejam credenciais reais.",
+    "Externalizar configuração e usar usuário com privilégio mínimo. Não reutilizar credencial do exemplo."
+  ],
+  [
+    "Senha comparada diretamente",
+    "Problema identificado",
+    "autenticar L24–25",
+    "Alta: comprometimento de senhas se o banco armazenar os valores diretamente.",
+    "Código compara senha recebida com coluna senha, sem derivação/hash visível. Esquema real não foi fornecido.",
+    "Migrar para hash com salt individual e verificação segura; planejar redefinição das senhas."
+  ],
+  [
+    "Fechamento de recursos",
+    "Problema identificado",
+    "autenticar L23,27–28,36",
+    "Alta: esgotamento de conexões e cursores.",
+    "Connection, Statement e ResultSet nunca são fechados, inclusive em sucesso.",
+    "Usar try-with-resources e testar fechamento nos desvios excepcionais."
+  ],
+  [
+    "Validação e limites",
+    "Problema identificado",
+    "autenticar L22–25",
+    "Média: consultas desnecessárias e comportamento ambíguo.",
+    "null é concatenado como texto null; não há limites nem recusa de usuário vazio.",
+    "Definir contrato e validar antes de abrir conexão; não modificar silenciosamente a senha."
+  ],
+  [
+    "Identidade e duplicidade",
+    "Problema identificado",
+    "autenticar L29–31; getUltimoUsuario L39–40",
+    "Média: identidade ambígua ou nome nulo.",
+    "Usa o primeiro resultado sem verificar nome nem duplicidade; getter expõe estado anterior.",
+    "UNIQUE(usuario), nome obrigatório, retorno coerente e instância isolada por fluxo."
+  ],
+  [
+    "Concorrência e responsabilidades",
+    "Problema identificado",
+    "Atributos L8–9; autenticar L22–36",
+    "Alta se a instância for compartilhada: mistura de sessões.",
+    "Estado mutável sem sincronização; não há contrato de uso concorrente.",
+    "Não compartilhar instâncias; preferir resultado imutável em arquitetura de produção."
+  ]
+]

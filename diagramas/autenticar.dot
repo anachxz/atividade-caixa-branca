@@ -1,0 +1,28 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.3"]; node [shape=box, style="rounded,filled", fillcolor="#eff5fb", fontname="DejaVu Sans"]; edge [fontname="DejaVu Sans", fontsize=10];
+1 [label="1: Entrada"];
+2 [label="2: abrirConexao() (L23)"];
+3 [label="3: Construir SQL (L24–25)"];
+4 [label="4: createStatement() (L27) / try"];
+5 [label="5: executeQuery(sql) (L28)"];
+6 [label="6: resultado.next()? (L29)", shape=diamond];
+7 [label="7: ultimoUsuario = getString (L30)"];
+8 [label="8: autenticado = true (L31)"];
+9 [label="9: catch Exception (L33–35)"];
+10 [label="10: return autenticado (L36)"];
+11 [label="11: Saída"];
+1 -> 2 [label=""];
+2 -> 3 [label=""];
+3 -> 4 [label=""];
+4 -> 5 [label="sucesso"];
+4 -> 9 [label="SQLException / NPE", color="#b42318", style=dashed];
+5 -> 6 [label="sucesso"];
+5 -> 9 [label="SQLException", color="#b42318", style=dashed];
+6 -> 7 [label="true"];
+6 -> 10 [label="false"];
+6 -> 9 [label="SQLException", color="#b42318", style=dashed];
+7 -> 8 [label="sucesso"];
+7 -> 9 [label="SQLException", color="#b42318", style=dashed];
+8 -> 10 [label=""];
+9 -> 10 [label=""];
+10 -> 11 [label=""];
+}

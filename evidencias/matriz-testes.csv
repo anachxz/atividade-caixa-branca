@@ -1,0 +1,30 @@
+﻿ID,Método,Caminho(s),Entrada,Pré-condição,Resultado esperado,Resultado observado,Situação,Evidência
+L01,abrirConexao,C1,URL do original,Driver devolve conexão,Conexão não nula,Conexão não nula,Passou,evidencias/testes.txt — L01
+L02,abrirConexao,C2,URL do original,Falha abrir,Caracterizar retorno null,null; causa descartada,Passou (caracterização),evidencias/testes.txt — L02
+L03,autenticar,A1,teste / errada,"Nova instância, zero linhas",false,false,Passou,evidencias/testes.txt — L03
+L04,autenticar,A2,teste / SenhaTeste!,Uma linha,true e nome,true / Pessoa Teste,Passou,evidencias/testes.txt — L04
+L05,autenticar,A3,teste / SenhaTeste!,Nova instância; SQLException em create,Caracterizar false silencioso,false; erro ocultado,Passou (caracterização),evidencias/testes.txt — L05
+L06,autenticar,A4,teste / SenhaTeste!,Nova instância; SQLException em execute,Caracterizar false silencioso,false; erro ocultado,Passou (caracterização),evidencias/testes.txt — L06
+L07,autenticar,A5,teste / SenhaTeste!,Nova instância; SQLException em next,Caracterizar false silencioso,false; erro ocultado,Passou (caracterização),evidencias/testes.txt — L07
+L08,autenticar,A6,teste / SenhaTeste!,Nova instância; SQLException em get,Caracterizar false silencioso,false; erro ocultado,Passou (caracterização),evidencias/testes.txt — L08
+L09,ambos,C2 + A3,teste / x,Conexão falha,Caracterizar false após NPE capturada,false; nenhuma exceção ao chamador,Passou (caracterização),evidencias/testes.txt — L09
+L10,autenticar,A2 depois A1,válido depois outro / errada,Mesma instância; remover linha depois do sucesso,Recusar segunda tentativa e limpar nome,true e nome anterior,FALHOU (defeito confirmado),evidencias/testes.txt — L10
+L11,autenticar,A2,"usuário com aspas, OR e comentário",Driver captura texto sem interpretar,Entrada não altera texto da SQL,Entrada inserida diretamente na SQL,FALHOU (defeito confirmado),evidencias/testes.txt — L11
+L12,autenticar,A2,Dados de L11,Após execução de L11,Três recursos fechados,Nenhum dos três fechado,FALHOU (defeito confirmado),evidencias/testes.txt — L12
+L13,autenticar,A1,null / null,Zero linhas,Rejeitar antes da consulta,Consulta contém literal null entre aspas,FALHOU (defeito confirmado),evidencias/testes.txt — L13
+R01,autenticar revisado,Não se aplica ao grafo original,teste / SenhaTeste!,Hash válido e uma linha,true e fechamento completo,true; três recursos fechados,Passou,evidencias/testes.txt — R01
+R02,autenticar revisado,Regressão de L10,teste / errada,Mesma instância após R01,false e nome limpo,false e nome vazio,Passou,evidencias/testes.txt — R02
+R03,autenticar revisado,Equivalente funcional A1,ausente / x,Zero linhas,false,false,Passou,evidencias/testes.txt — R03
+R04,autenticar revisado,Validação nova,"null, vazio, usuário branco, 101/1025 caracteres",Contador antes da chamada,false sem abrir conexão para cada par,Todos recusados; contador igual,Passou,evidencias/testes.txt — R04
+R05,autenticar revisado,Regressão de L11,"usuário com aspas, OR e comentário / x",Zero linhas,false; SQL fixa e parâmetro exato,false; placeholder e entrada separada,Passou,evidencias/testes.txt — R05
+R06,autenticar revisado,Limites novos,usuário 100; senha 1024 caracteres,Zero linhas,Validação permite consulta; false,Uma abertura; false,Passou,evidencias/testes.txt — R06
+R07,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em abrir,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R07
+R08,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em nula,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R08
+R09,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em create,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R09
+R10,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em execute,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R10
+R11,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em next,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R11
+R12,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em get,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R12
+R13,revisado,Desvio excepcional revisado,teste / SenhaTeste!,Falha simulada em close,SQLException; nome vazio; conexão fechada se criada,Exceção recebida; estado limpo; fechamento verificado,Passou,evidencias/testes.txt — R13
+R14,verificarSenha / autenticar,Validação de hash,teste / SenhaTeste!,Hash malformado,SQLException e três recursos fechados,Conforme esperado,Passou,evidencias/testes.txt — R14
+R15,autenticar revisado,Duplicidade,teste / SenhaTeste!,Duas linhas,SQLException,SQLException,Passou,evidencias/testes.txt — R15
+R16,autenticar revisado,Integridade de cadastro,teste / SenhaTeste!,Nome null,SQLException,SQLException,Passou,evidencias/testes.txt — R16

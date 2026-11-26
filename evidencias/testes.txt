@@ -1,0 +1,30 @@
+L01 | PASSOU | C1: conexão retornada
+L02 | PASSOU | C2: erro ocultado e retorno null
+L03 | PASSOU | A1: sem registro retorna false
+L04 | PASSOU | A2: registro retorna true e nome
+L05 | PASSOU | Exceção em create: false silencioso
+L06 | PASSOU | Exceção em execute: false silencioso
+L07 | PASSOU | Exceção em next: false silencioso
+L08 | PASSOU | Exceção em get: false silencioso
+L09 | PASSOU | Conexão falha; NPE capturada; false
+L10 | PASSOU | DEFEITO: sucesso seguido de inexistente mantém true/nome
+L11 | PASSOU | DEFEITO: entrada altera texto SQL (sem executar MySQL)
+L12 | PASSOU | DEFEITO: recursos JDBC não fechados
+L13 | PASSOU | DEFEITO: null vira literal SQL 'null'
+R01 | PASSOU | Login válido, hash verificado, todos recursos fechados
+R02 | PASSOU | Senha incorreta após sucesso: false e nome limpo
+R03 | PASSOU | Usuário inexistente: false
+R04 | PASSOU | Nulos, vazios e limites excedidos: false, sem acesso ao banco
+R05 | PASSOU | Injeção permanece parâmetro, SQL fixo
+R06 | PASSOU | Limites 100/1024 aceitos pela validação
+R07 | PASSOU | Erro abrir propagado; estado limpo
+R08 | PASSOU | Erro nula propagado; estado limpo
+R09 | PASSOU | Erro create propagado; estado limpo
+R10 | PASSOU | Erro execute propagado; estado limpo
+R11 | PASSOU | Erro next propagado; estado limpo
+R12 | PASSOU | Erro get propagado; estado limpo
+R13 | PASSOU | Erro close propagado; estado limpo
+R14 | PASSOU | Hash malformado: SQLException e fechamento
+R15 | PASSOU | Duplicidade: SQLException
+R16 | PASSOU | Nome ausente: SQLException
+TOTAL: 29 verificações passaram. L10-L13 confirmam defeitos, não aprovação funcional do legado.

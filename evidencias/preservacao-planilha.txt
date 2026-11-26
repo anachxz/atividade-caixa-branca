@@ -1,0 +1,2 @@
+Único membro alterado: ['xl/worksheets/sheet5.xml']
+Todas as outras abas e partes do modelo foram preservadas byte a byte.
